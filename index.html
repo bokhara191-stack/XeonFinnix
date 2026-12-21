@@ -4,137 +4,512 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GAME STORE</title>
+<title>GAME STORE | ตลาดกลางไอดีเกม</title>
+
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0b0d17;
+ color:#fff;
+ font-family:Arial,sans-serif;
 }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #10111b;
-  color: white;
+header{
+ background:#141727;
+ padding:18px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #292e43;
+ position:sticky;
+ top:0;
+ z-index:10;
 }
-header {
-  background: #191b2b;
-  padding: 22px;
-  text-align: center;
-  border-bottom: 1px solid #30334a;
+.logo{
+ font-size:25px;
+ font-weight:bold;
+ color:#9b8cff;
 }
-header h1 {
-  color: #8b7cff;
-  margin: 0;
+nav a{
+ color:#ddd;
+ text-decoration:none;
+ margin-left:20px;
+ font-size:14px;
 }
-.container {
-  max-width: 1000px;
-  margin: auto;
-  padding: 30px 20px;
+nav a:hover{color:#9b8cff}
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:9px;
+ padding:12px 18px;
+ background:#7965f5;
+ color:white;
+ font-weight:bold;
 }
-.hero {
-  background: linear-gradient(135deg,#34306d,#17182b);
-  padding: 40px 20px;
-  border-radius: 18px;
-  text-align: center;
-  margin-bottom: 30px;
+button:hover{background:#9686ff}
+.container{
+ max-width:1200px;
+ margin:auto;
+ padding:25px 20px;
 }
-.hero h2 {
-  font-size: 30px;
+.hero{
+ background:linear-gradient(120deg,#332c76,#15192e);
+ padding:55px 30px;
+ border-radius:20px;
+ margin-top:15px;
 }
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
+.hero h1{font-size:38px;margin:0 0 15px}
+.hero p{color:#d1d0ed}
+.hero button{margin-top:15px}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin:25px 0;
 }
-.card {
-  background: #1c1e2e;
-  border: 1px solid #34364c;
-  border-radius: 15px;
-  padding: 20px;
+.stat{
+ background:#171b2b;
+ border:1px solid #292e43;
+ padding:20px;
+ border-radius:13px;
 }
-.card h3 {
-  color: #a99dff;
+.stat h2{color:#a395ff;margin:0 0 8px}
+.stat p{color:#aaa;margin:0}
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:35px 0 18px;
 }
-.price {
-  font-size: 24px;
-  font-weight: bold;
-  color: #55e6a5;
+.search{
+ display:flex;
+ gap:10px;
+ margin-bottom:20px;
 }
-button {
-  background: #7665ff;
-  color: white;
-  border: none;
-  padding: 12px;
-  border-radius: 9px;
-  width: 100%;
-  cursor: pointer;
-  font-size: 16px;
+input,select,textarea{
+ background:#171b2b;
+ color:white;
+ border:1px solid #353b55;
+ padding:13px;
+ border-radius:9px;
+ outline:none;
+ width:100%;
 }
-button:hover {
-  background: #9588ff;
+.search input{flex:1}
+.filters{
+ display:flex;
+ gap:10px;
+ margin-bottom:22px;
+ flex-wrap:wrap;
 }
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #888;
+.filters select{width:auto;min-width:150px}
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:18px;
+}
+.card{
+ background:#171b2b;
+ border:1px solid #2a3047;
+ border-radius:15px;
+ overflow:hidden;
+ transition:.2s;
+}
+.card:hover{
+ transform:translateY(-4px);
+ border-color:#7965f5;
+}
+.product-image{
+ height:145px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:linear-gradient(135deg,#393276,#171a2c);
+ font-size:55px;
+}
+.card-body{padding:17px}
+.tag{
+ display:inline-block;
+ background:#302b58;
+ color:#b7aaff;
+ padding:5px 9px;
+ border-radius:6px;
+ font-size:11px;
+}
+.card h3{margin:12px 0 8px}
+.description{
+ color:#a9adc0;
+ font-size:13px;
+ min-height:35px;
+}
+.price{
+ color:#5be6a5;
+ font-size:24px;
+ font-weight:bold;
+ margin:15px 0;
+}
+.card-actions{
+ display:flex;
+ gap:8px;
+}
+.card-actions button{flex:1}
+.secondary{
+ background:#30354c;
+}
+.seller{
+ color:#a8aabd;
+ font-size:12px;
+ margin-bottom:13px;
+}
+.empty{
+ text-align:center;
+ padding:50px;
+ color:#aaa;
+}
+footer{
+ margin-top:60px;
+ background:#141727;
+ padding:35px 20px;
+ text-align:center;
+ color:#888;
+ border-top:1px solid #292e43;
+}
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000b;
+ z-index:50;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+.modal-box{
+ background:#171b2b;
+ border:1px solid #414665;
+ border-radius:16px;
+ padding:25px;
+ width:100%;
+ max-width:470px;
+ max-height:90vh;
+ overflow:auto;
+}
+.modal-box h2{color:#a99cff}
+.modal-box input,.modal-box textarea,
+.modal-box select{margin:7px 0 13px}
+.close{
+ float:right;
+ background:#30354c;
+}
+label{font-size:13px;color:#ccc}
+.detail-price{
+ font-size:30px;
+ color:#5be6a5;
+ font-weight:bold;
+}
+@media(max-width:600px){
+ header{padding:15px}
+ nav a{margin-left:8px;font-size:12px}
+ .logo{font-size:19px}
+ .hero h1{font-size:27px}
+ .stats{grid-template-columns:1fr}
+ .search{flex-direction:column}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <h1>GAME STORE</h1>
-  <p>ตลาดกลางไอดีเกมออนไลน์</p>
+ <div class="logo">GAME STORE</div>
+ <nav>
+  <a href="#home">หน้าแรก</a>
+  <a href="#products">สินค้า</a>
+  <a href="#sell">ลงขาย</a>
+ </nav>
 </header>
 
 <div class="container">
 
-  <div class="hero">
-    <h2>ยินดีต้อนรับสู่ GAME STORE</h2>
-    <p>ค้นหาไอดีเกมที่คุณต้องการได้ที่นี่</p>
-  </div>
+<section class="hero" id="home">
+ <span class="tag">GAMING MARKETPLACE</span>
+ <h1>ตลาดกลางซื้อขายไอดีเกม</h1>
+ <p>ค้นหาไอดีเกมที่คุณต้องการ หรือเริ่มต้นลงขายสินค้าของคุณได้เลย</p>
+ <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+  เลือกซื้อสินค้า
+ </button>
+ <button class="secondary" onclick="openSell()">
+  ลงขายไอดี
+ </button>
+</section>
 
-  <h2>สินค้าแนะนำ</h2>
+<section class="stats">
+ <div class="stat">
+  <h2 id="totalProducts">3</h2>
+  <p>รายการสินค้า</p>
+ </div>
+ <div class="stat">
+  <h2>24/7</h2>
+  <p>เปิดให้เข้าชมตลอดเวลา</p>
+ </div>
+ <div class="stat">
+  <h2>100%</h2>
+  <p>ค้นหาสินค้าได้ง่าย</p>
+ </div>
+</section>
 
-  <div class="products">
+<section id="products">
+ <div class="section-title">
+  <h2>สินค้าในตลาด</h2>
+  <span class="tag">ALL GAMES</span>
+ </div>
 
-    <div class="card">
-      <h3>⚽ eFootball ID #001</h3>
-      <p>ทีมพร้อมเล่น นักเตะหลากหลาย</p>
-      <p class="price">฿299</p>
-      <button onclick="buy('eFootball ID #001')">
-        สนใจซื้อ
-      </button>
-    </div>
+ <div class="search">
+  <input id="searchInput"
+   placeholder="ค้นหาชื่อไอดี หรือรายละเอียด..."
+   oninput="renderProducts()">
+ </div>
 
-    <div class="card">
-      <h3>⚽ eFootball ID #002</h3>
-      <p>ไอดีสำหรับสายสะสม</p>
-      <p class="price">฿199</p>
-      <button onclick="buy('eFootball ID #002')">
-        สนใจซื้อ
-      </button>
-    </div>
+ <div class="filters">
+  <select id="category" onchange="renderProducts()">
+   <option value="all">ทุกเกม</option>
+   <option value="eFootball">eFootball</option>
+   <option value="ROV">ROV</option>
+   <option value="PUBG">PUBG</option>
+   <option value="อื่นๆ">อื่นๆ</option>
+  </select>
 
-    <div class="card">
-      <h3>⚽ eFootball ID #003</h3>
-      <p>ไอดีเริ่มต้นราคาประหยัด</p>
-      <p class="price">฿99</p>
-      <button onclick="buy('eFootball ID #003')">
-        สนใจซื้อ
-      </button>
-    </div>
+  <select id="sort" onchange="renderProducts()">
+   <option value="new">รายการล่าสุด</option>
+   <option value="low">ราคาต่ำไปสูง</option>
+   <option value="high">ราคาสูงไปต่ำ</option>
+  </select>
+ </div>
 
-  </div>
+ <div class="products" id="productList"></div>
+</section>
+
+<section id="sell">
+ <div class="section-title">
+  <h2>คุณมีไอดีเกมที่ต้องการขายไหม?</h2>
+ </div>
+ <div class="stat">
+  <h3>เริ่มต้นขายสินค้าของคุณ</h3>
+  <p>เพิ่มประกาศสินค้าเพื่อแสดงในหน้าตลาด</p>
+  <br>
+  <button onclick="openSell()">+ ลงขายสินค้า</button>
+ </div>
+</section>
+
 </div>
 
 <footer>
-  © 2026 GAME STORE
+ <h3>GAME STORE</h3>
+ <p>Gaming Marketplace</p>
+ <p>© 2026 GAME STORE. All rights reserved.</p>
 </footer>
 
+<!-- SELL MODAL -->
+<div class="modal" id="sellModal">
+ <div class="modal-box">
+  <button class="close" onclick="closeSell()">ปิด</button>
+  <h2>ลงขายไอดีเกม</h2>
+
+  <form id="sellForm">
+   <label>ชื่อสินค้า</label>
+   <input id="pname" required placeholder="เช่น eFootball ID 001">
+
+   <label>ประเภทเกม</label>
+   <select id="pgame">
+    <option>eFootball</option>
+    <option>ROV</option>
+    <option>PUBG</option>
+    <option>อื่นๆ</option>
+   </select>
+
+   <label>รายละเอียดสินค้า</label>
+   <textarea id="pdesc" required placeholder="รายละเอียดไอดี"></textarea>
+
+   <label>ราคาขาย (บาท)</label>
+   <input id="pprice" type="number" min="1" required placeholder="299">
+
+   <label>ชื่อผู้ขาย</label>
+   <input id="pseller" required placeholder="ชื่อร้านหรือชื่อผู้ขาย">
+
+   <button type="submit" style="width:100%">
+    เผยแพร่สินค้า
+   </button>
+  </form>
+ </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal" id="detailModal">
+ <div class="modal-box" id="detailContent"></div>
+</div>
+
 <script>
-function buy(product) {
-  alert("คุณเลือกสินค้า: " + product);
+const initialProducts = [
+ {
+  id:1,
+  name:"eFootball ID #001",
+  game:"eFootball",
+  desc:"ไอดีสำหรับสายสะสม พร้อมรายละเอียดสินค้า",
+  price:299,
+  seller:"GAME STORE",
+  icon:"⚽"
+ },
+ {
+  id:2,
+  name:"eFootball ID #002",
+  game:"eFootball",
+  desc:"ไอดีราคาประหยัด เหมาะสำหรับเริ่มต้น",
+  price:199,
+  seller:"PLAYER SHOP",
+  icon:"🏆"
+ },
+ {
+  id:3,
+  name:"eFootball ID #003",
+  game:"eFootball",
+  desc:"ไอดีตัวอย่างสำหรับทดลองซื้อขาย",
+  price:99,
+  seller:"GAME STORE",
+  icon:"🎮"
+ }
+];
+
+let products = initialProducts;
+
+try{
+ const saved = localStorage.getItem("gameStoreProducts");
+ if(saved){
+  products = JSON.parse(saved);
+ }
+}catch(e){
+ console.log("Storage error",e);
 }
+
+function saveProducts(){
+ localStorage.setItem(
+  "gameStoreProducts",
+  JSON.stringify(products)
+ );
+}
+
+function renderProducts(){
+ const list = document.getElementById("productList");
+ const search = document.getElementById("searchInput").value.toLowerCase();
+ const category = document.getElementById("category").value;
+ const sort = document.getElementById("sort").value;
+
+ let filtered = products.filter(p=>{
+  const matchSearch =
+   p.name.toLowerCase().includes(search) ||
+   p.desc.toLowerCase().includes(search);
+
+  const matchCategory =
+   category==="all" || p.game===category;
+
+  return matchSearch && matchCategory;
+ });
+
+ if(sort==="low") filtered.sort((a,b)=>a.price-b.price);
+ if(sort==="high") filtered.sort((a,b)=>b.price-a.price);
+ if(sort==="new") filtered.sort((a,b)=>b.id-a.id);
+
+ document.getElementById("totalProducts").textContent=products.length;
+
+ if(filtered.length===0){
+  list.innerHTML='<div class="empty">ไม่พบสินค้าที่ค้นหา</div>';
+  return;
+ }
+
+ list.innerHTML=filtered.map(p=>`
+  <div class="card">
+   <div class="product-image">${p.icon||"🎮"}</div>
+   <div class="card-body">
+    <span class="tag">${p.game}</span>
+    <h3>${escapeHTML(p.name)}</h3>
+    <div class="description">${escapeHTML(p.desc)}</div>
+    <div class="price">฿${Number(p.price).toLocaleString()}</div>
+    <div class="seller">ผู้ขาย: ${escapeHTML(p.seller)}</div>
+    <div class="card-actions">
+     <button onclick="showDetail(${p.id})">ดูรายละเอียด</button>
+    </div>
+   </div>
+  </div>
+ `).join("");
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function openSell(){
+ document.getElementById("sellModal").style.display="flex";
+}
+
+function closeSell(){
+ document.getElementById("sellModal").style.display="none";
+}
+
+document.getElementById("sellForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const product={
+  id:Date.now(),
+  name:document.getElementById("pname").value,
+  game:document.getElementById("pgame").value,
+  desc:document.getElementById("pdesc").value,
+  price:Number(document.getElementById("pprice").value),
+  seller:document.getElementById("pseller").value,
+  icon:"🎮"
+ };
+
+ products.unshift(product);
+ saveProducts();
+ renderProducts();
+
+ this.reset();
+ closeSell();
+
+ document.getElementById("products").scrollIntoView({behavior:"smooth"});
+ alert("เพิ่มประกาศสินค้าเรียบร้อยแล้ว!");
+});
+
+function showDetail(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+
+ document.getElementById("detailContent").innerHTML=`
+  <button class="close" onclick="closeDetail()">ปิด</button>
+  <h2>${escapeHTML(p.name)}</h2>
+  <span class="tag">${escapeHTML(p.game)}</span>
+  <p>${escapeHTML(p.desc)}</p>
+  <div class="detail-price">฿${Number(p.price).toLocaleString()}</div>
+  <p>ผู้ขาย: ${escapeHTML(p.seller)}</p>
+  <p style="color:#999;font-size:12px">
+   นี่เป็นประกาศตัวอย่าง ยังไม่มีระบบชำระเงินหรือรับประกันธุรกรรม
+  </p>
+  <button style="width:100%" onclick="alert('ระบบติดต่อผู้ขายกำลังอยู่ระหว่างพัฒนา')">
+   ติดต่อผู้ขาย
+  </button>
+ `;
+ document.getElementById("detailModal").style.display="flex";
+}
+
+function closeDetail(){
+ document.getElementById("detailModal").style.display="none";
+}
+
+renderProducts();
 </script>
 
 </body>
