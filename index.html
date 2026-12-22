@@ -239,6 +239,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
  .mobile-nav-btn .nav-emoji{font-size:18px;line-height:1.1}
  .mobile-nav-btn.active{background:#14291b;border-color:#526a43;color:var(--gold2)}
  .mobile-nav-btn.back-action{color:#f2dfa0}
+ .mobile-nav-btn:disabled{opacity:.32;cursor:default}
  .mobile-nav-btn:active{transform:scale(.97);background:#213b29}
  .main{padding-top:17px;padding-bottom:36px}
  .back-row{margin-bottom:10px}
@@ -498,6 +499,7 @@ function setMobileNav(page){
   Object.keys(buttons).forEach(function(key){
     buttons[key].classList.toggle("active",key === page);
   });
+  document.getElementById("mobileBackBtn").disabled = page === "home";
 }
 function goHome(){
   activeCategory = "all";
