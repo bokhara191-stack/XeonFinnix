@@ -49,7 +49,25 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .hero{position:relative;min-height:355px;overflow:hidden;border:2px solid var(--gold);border-radius:21px;background:radial-gradient(ellipse at 85% 27%,rgba(142,53,49,.38),transparent 34%),linear-gradient(115deg,#0d2015 0%,#0b1a11 52%,#171b12 100%);box-shadow:0 0 0 1px rgba(232,207,121,.07),var(--shadow)}
 .hero:before{content:"✦　✺　✦";position:absolute;right:58px;top:24px;color:#dfc77f;font-size:23px;letter-spacing:10px;opacity:.8}
 .hero:after{content:"";position:absolute;right:8%;bottom:-125px;width:290px;height:290px;border-radius:50%;background:radial-gradient(circle,#d8b95a21,transparent 66%);filter:blur(4px)}
-.hero-content{position:relative;z-index:2;max-width:800px;padding:40px 42px 38px}
+.hero-content{position:relative;z-index:2;max-width:66%;padding:40px 42px 48px}
+.hero-artwork{position:absolute;z-index:1;right:45px;top:50%;transform:translateY(-50%);width:min(35%,385px);aspect-ratio:1.48/1;border:1px solid #cdb766;border-radius:17px;overflow:hidden;background:#08140d;box-shadow:0 15px 38px #0009,0 0 25px #d6b65b1c;transition:opacity .3s ease,transform .45s ease}
+.hero-artwork:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07140d12,transparent 45%,#07140d12);pointer-events:none}
+.hero-artwork img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s ease,transform .8s ease}
+.hero-artwork.changing img{opacity:0;transform:scale(1.04)}
+.hero-artwork:hover img{transform:scale(1.045)}
+.hero-slider .hero-content{transition:opacity .24s ease,transform .35s ease}
+.hero-slider.changing .hero-content{opacity:.45;transform:translateY(5px)}
+.hero-controls{position:absolute;z-index:5;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 13px;pointer-events:none}
+.hero-arrow{pointer-events:auto;width:37px;height:37px;border:1px solid #d7c16e;border-radius:50%;background:#08130dbd;color:#fff3bd;font-size:22px;line-height:1;display:grid;place-items:center;box-shadow:0 0 15px #d5b65b21;transition:transform .2s ease,background .2s ease}
+.hero-arrow:hover{background:#cbaa4a;color:#13170f;transform:scale(1.1)}
+.hero-pagination{position:absolute;z-index:6;right:19px;bottom:15px;display:flex;align-items:center;gap:8px}
+.hero-dots{display:flex;align-items:center;gap:7px}
+.hero-dot{width:9px;height:9px;border:0;border-radius:20px;background:#728176;padding:0;transition:width .25s ease,background .25s ease,box-shadow .25s ease}
+.hero-dot.active{width:25px;background:var(--gold2);box-shadow:0 0 11px #e8cf7980}
+.hero-pause{width:29px;height:29px;border:1px solid #ad9555;border-radius:50%;background:#07130dbd;color:#f7e8ae;font-size:12px;display:grid;place-items:center}
+.hero-progress{position:absolute;z-index:6;left:22px;right:190px;bottom:22px;height:3px;border-radius:20px;background:#ffffff25;overflow:hidden}
+.hero-progress-fill{width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#b99539,#f8e9a0,#70d99a);box-shadow:0 0 9px #f4d56c;animation:heroProgress 20s linear forwards}
+@keyframes heroProgress{from{width:0}to{width:100%}}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #a73d48;border-radius:30px;padding:6px 14px;color:var(--gold2);font-size:12px;font-weight:600;background:rgba(47,21,22,.42)}
 .hero-badge span{color:#e69a54}
 .hero h1{font-size:clamp(33px,5.5vw,53px);line-height:1.22;font-weight:700;letter-spacing:-.5px;margin:17px 0 13px}
@@ -195,6 +213,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
  .hero h1{font-size:36px;max-width:420px}
  .hero p{font-size:12px;max-width:350px}
  .hero-emblem{right:-20px;bottom:8px;transform:scale(.8);opacity:.21}
+ .hero-content{max-width:100%;padding-bottom:66px}
+ .hero-artwork{right:13px;bottom:46px;top:auto;transform:none;width:34%;min-width:110px;max-width:175px;opacity:.24;border-radius:12px}
+ .hero-artwork:hover img{transform:none}
+ .hero-controls{padding:0 5px;align-items:center}
+ .hero-arrow{width:29px;height:29px;font-size:18px;background:#06110dc9}
+ .hero-progress{left:18px;right:155px;bottom:19px;height:3px}
+ .hero-pagination{right:12px;bottom:7px;gap:6px}
+ .hero-dot{width:7px;height:7px}
+ .hero-dot.active{width:19px}
+ .hero-pause{width:25px;height:25px;font-size:10px}
  .section{margin-top:29px}
  .section-title{font-size:21px}
  .category-grid{gap:10px}
@@ -351,16 +379,30 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   <section id="homeSection">
     <div class="hero hero-slider">
       <div class="hero-content">
-        <span class="hero-badge"><span>🔥</span> XEON FINNIX</span>
-        <h1>ร้านค้า Roblox และ PES <span class="mint">ครบจบในที่เดียว</span></h1>
-        <p>ร้านค้าออนไลน์สำหรับสินค้าเกม เลือกซื้อสินค้าได้ง่าย ดูรายละเอียดไอดีก่อนตัดสินใจ และติดต่อร้านได้โดยตรง รวดเร็วและสะดวก</p>
+        <span class="hero-badge"><span>🔥</span> <span id="heroBadgeText">XEON FINNIX</span></span>
+        <h1 id="heroTitle">ร้านค้า Roblox และ PES <span class="mint">ครบจบในที่เดียว</span></h1>
+        <p id="heroDescription">ร้านค้าออนไลน์สำหรับสินค้าเกม เลือกซื้อสินค้าได้ง่าย ดูรายละเอียดไอดีก่อนตัดสินใจ และติดต่อร้านได้โดยตรง รวดเร็วและสะดวก</p>
         <div class="hero-actions">
           <button class="btn btn-green" type="button" onclick="openHowTo()">📖 วิธีซื้อสินค้า</button>
           <button class="btn btn-dark" type="button" onclick="openContact()">☎ ติดต่อร้าน</button>
         </div>
       </div>
-      <div class="hero-emblem" aria-hidden="true"><div class="emblem-ring"></div><div class="emblem-core"><span>🎮</span></div></div>
-      <div class="slider-dots" id="heroDots"><button class="slider-dot active" onclick="setHeroSlide(0)" aria-label="แบนเนอร์ 1"></button><button class="slider-dot" onclick="setHeroSlide(1)" aria-label="แบนเนอร์ 2"></button><button class="slider-dot" onclick="setHeroSlide(2)" aria-label="แบนเนอร์ 3"></button></div>
+      <div class="hero-artwork" id="heroArtwork"><img id="heroSlideImage" src="assets/pes37.webp" alt="ภาพตัวอย่างสินค้า PES"></div>
+      <div class="hero-controls">
+        <button class="hero-arrow" type="button" onclick="setHeroSlide(heroSlide-1)" aria-label="แบนเนอร์ก่อนหน้า">‹</button>
+        <button class="hero-arrow" type="button" onclick="setHeroSlide(heroSlide+1)" aria-label="แบนเนอร์ถัดไป">›</button>
+      </div>
+      <div class="hero-progress"><div class="hero-progress-fill" id="heroProgressFill"></div></div>
+      <div class="hero-pagination">
+        <div class="hero-dots" id="heroDots">
+          <button class="hero-dot active" type="button" onclick="setHeroSlide(0)" aria-label="แบนเนอร์ 1"></button>
+          <button class="hero-dot" type="button" onclick="setHeroSlide(1)" aria-label="แบนเนอร์ 2"></button>
+          <button class="hero-dot" type="button" onclick="setHeroSlide(2)" aria-label="แบนเนอร์ 3"></button>
+          <button class="hero-dot" type="button" onclick="setHeroSlide(3)" aria-label="แบนเนอร์ 4"></button>
+          <button class="hero-dot" type="button" onclick="setHeroSlide(4)" aria-label="แบนเนอร์ 5"></button>
+        </div>
+        <button class="hero-pause" id="heroPauseBtn" type="button" onclick="toggleHeroAutoplay()" aria-label="หยุดสไลด์อัตโนมัติ">Ⅱ</button>
+      </div>
     </div>
 
     <section class="section">
@@ -742,19 +784,115 @@ document.addEventListener("keydown",function(event){
     if(openedModal) closeModal(openedModal.id);
   }
 });
+const HERO_SLIDES = [
+  {
+    badge:"🔥 XEON FINNIX",
+    title:'ร้านค้า Roblox และ PES <span class="mint">ครบจบในที่เดียว</span>',
+    description:"ร้านค้าออนไลน์สำหรับสินค้าเกม เลือกซื้อสินค้าได้ง่าย ดูรายละเอียดไอดีก่อนตัดสินใจ และติดต่อร้านได้โดยตรง",
+    image:"assets/pes37.webp",
+    alt:"ตัวอย่างไอดี PES 37"
+  },
+  {
+    badge:"⚽ PES ACCOUNT",
+    title:'รวมไอดี PES <span class="mint">พร้อมใช้งาน</span>',
+    description:"เลือกชมไอดี PES หลายรูปแบบ ดูรูปและรายละเอียดของแต่ละรายการก่อนติดต่อร้าน",
+    image:"assets/pes105-v2.webp",
+    alt:"ตัวอย่างไอดี PES 105 v2"
+  },
+  {
+    badge:"🎮 CHOOSE YOUR ACCOUNT",
+    title:'เลือกไอดีที่ชอบ <span class="mint">ในงบที่ใช่</span>',
+    description:"เลือกดูสินค้าตามหมวดหมู่และงบประมาณ เพื่อค้นหาไอดีที่ตรงกับความต้องการ",
+    image:"assets/pes107-v2.webp",
+    alt:"ตัวอย่างไอดี PES 107 v2"
+  },
+  {
+    badge:"✨ FEATURED ACCOUNT",
+    title:'ดูรายละเอียดครบ <span class="mint">ก่อนตัดสินใจ</span>',
+    description:"เปิดดูรูปไอดี ราคา ทอง และรายละเอียดเพิ่มเติมได้จากหน้าร้าน",
+    image:"assets/pes111-v2.webp",
+    alt:"ตัวอย่างไอดี PES 111 v2"
+  },
+  {
+    badge:"💚 WELCOME TO OUR STORE",
+    title:'สนใจสินค้า? <span class="mint">ติดต่อเราได้เลย</span>',
+    description:"เลือกช่องทางติดต่อร้านเพื่อสอบถามข้อมูลสินค้าและรายละเอียดเพิ่มเติม",
+    image:"assets/pes88-ssv2.webp",
+    alt:"ตัวอย่างไอดี PES 88 SSV2"
+  }
+];
+let heroAutoplayPaused = false;
+
 function setHeroSlide(index){
-  heroSlide = index;
-  document.querySelectorAll(".slider-dot").forEach(function(dot,i){dot.classList.toggle("active",i === heroSlide);});
+  heroSlide = (index + HERO_SLIDES.length) % HERO_SLIDES.length;
+  const slide = HERO_SLIDES[heroSlide];
+  const hero = document.querySelector(".hero-slider");
+  const artwork = document.getElementById("heroArtwork");
+  const image = document.getElementById("heroSlideImage");
+
+  hero.classList.add("changing");
+  artwork.classList.add("changing");
+  document.getElementById("heroBadgeText").textContent = slide.badge;
+  document.getElementById("heroTitle").innerHTML = slide.title;
+  document.getElementById("heroDescription").textContent = slide.description;
+
+  window.setTimeout(function(){
+    image.src = slide.image;
+    image.alt = slide.alt;
+    artwork.classList.remove("changing");
+    hero.classList.remove("changing");
+  },150);
+
+  document.querySelectorAll(".hero-dot").forEach(function(dot,i){
+    dot.classList.toggle("active",i === heroSlide);
+  });
+  startHeroRotation();
 }
 function startHeroRotation(){
   if(heroTimer) clearInterval(heroTimer);
-  heroTimer = setInterval(function(){setHeroSlide((heroSlide+1)%3);},6500);
+  const progress = document.getElementById("heroProgressFill");
+  const pauseButton = document.getElementById("heroPauseBtn");
+
+  if(heroAutoplayPaused || document.hidden){
+    progress.style.animationPlayState = "paused";
+    pauseButton.textContent = "▶";
+    pauseButton.setAttribute("aria-label","เล่นสไลด์อัตโนมัติ");
+    return;
+  }
+
+  pauseButton.textContent = "Ⅱ";
+  pauseButton.setAttribute("aria-label","หยุดสไลด์อัตโนมัติ");
+  progress.style.animation = "none";
+  void progress.offsetWidth;
+  progress.style.animation = "heroProgress 20s linear forwards";
+  heroTimer = setInterval(function(){
+    setHeroSlide(heroSlide + 1);
+  },20000);
 }
+function toggleHeroAutoplay(){
+  heroAutoplayPaused = !heroAutoplayPaused;
+  if(heroAutoplayPaused){
+    if(heroTimer) clearInterval(heroTimer);
+    document.getElementById("heroProgressFill").style.animationPlayState = "paused";
+    document.getElementById("heroPauseBtn").textContent = "▶";
+    document.getElementById("heroPauseBtn").setAttribute("aria-label","เล่นสไลด์อัตโนมัติ");
+  }else{
+    startHeroRotation();
+  }
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){
+    if(heroTimer) clearInterval(heroTimer);
+    document.getElementById("heroProgressFill").style.animationPlayState = "paused";
+  }else{
+    startHeroRotation();
+  }
+});
 document.getElementById("shopIntro").textContent = STORE_CONFIG.shopIntro;
 document.getElementById("currentYear").textContent = new Date().getFullYear();
 observeReveal(document);
 updateScrollProgress();
-startHeroRotation();
+setHeroSlide(0);
 </script>
 </body>
 </html>
