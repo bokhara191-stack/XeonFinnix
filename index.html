@@ -257,7 +257,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
         <h1>ร้านค้า Roblox และ PES <span class="mint">ครบจบในที่เดียว</span></h1>
         <p>ร้านค้าออนไลน์สำหรับสินค้าเกม เลือกซื้อสินค้าได้ง่าย ดูรายละเอียดไอดีก่อนตัดสินใจ และติดต่อร้านได้โดยตรง รวดเร็วและสะดวก</p>
         <div class="hero-actions">
-          <button class="btn btn-green" type="button" onclick="showProducts('all')">📖 วิธีซื้อสินค้า</button>
+          <button class="btn btn-green" type="button" onclick="openHowTo()">📖 วิธีซื้อสินค้า</button>
           <button class="btn btn-dark" type="button" onclick="openContact()">☎ ติดต่อร้าน</button>
         </div>
       </div>
@@ -547,7 +547,7 @@ function renderProducts(){
       '<h3 class="product-name">'+esc(product.name)+'</h3>'+
       '<p class="product-desc">'+esc(product.shortDesc || "ไอดี "+product.category+" พร้อมใช้งาน")+'</p>'+
       '<div class="product-price">'+money(product.price)+' ฿</div>'+
-      '<button class="details-btn" type="button" onclick="openDetail(\\''+esc(product.id)+'\\')">ดูรายละเอียด</button>'+
+      '<button class="details-btn" type="button" onclick="openDetail(\''+esc(product.id)+'\')">ดูรายละเอียด</button>'+
       '</article>';
   }).join("");
 }
@@ -564,7 +564,7 @@ function openDetail(productId){
     '</div>'+
     '<div class="price-box"><span>ราคาเพียง</span><strong>'+money(product.price)+' ฿</strong></div>'+
     '<div class="description-box"><h3>🎮 รายละเอียดเกมเพลย์ :</h3><p>'+esc(product.desc || "สอบถามรายละเอียดเพิ่มเติมกับทางร้าน")+'</p></div>'+
-    '<button class="buy-btn" type="button" onclick="closeModal(\\'detailModal\\');openContact()">💬 สอบถามและซื้อไอดีนี้</button>';
+    '<button class="buy-btn" type="button" onclick="closeModal(\'detailModal\');openContact()">💬 สอบถามและซื้อไอดีนี้</button>';
   document.getElementById("detailBody").innerHTML = html;
   openModal("detailModal");
 }
