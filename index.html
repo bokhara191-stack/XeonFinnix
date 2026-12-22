@@ -414,7 +414,7 @@ function renderSlider(){
       '<div class="slide-copy"><span class="slide-label">'+escapeHTML(item.label || STORE_CONFIG.name)+'</span>'+
       '<h1>'+String(item.title || "WELCOME").replace(/<br\s*\/?>/gi,"<br>").replace(/<span class=['"]accent['"]>/gi,'<span class="accent">').replace(/<\/span>/gi,"</span>")+'</h1>'+
       '<p>'+escapeHTML(item.text || STORE_CONFIG.tagline)+'</p>'+
-      '<div class="slide-actions"><button class="btn-primary" onclick="openProducts()">เลือกซื้อสินค้า →</button><button class="btn-outline" onclick="goPage(\\'contact\\')">ติดต่อร้าน</button></div></div></article>';
+      '<div class="slide-actions"><button class="btn-primary" onclick="openProducts()">เลือกซื้อสินค้า →</button><button class="btn-outline" onclick="goPage(\'contact\')">ติดต่อร้าน</button></div></div></article>';
   }).join("");
   dots.innerHTML = BANNERS.map(function(item,index){
     return '<button class="slider-dot '+(index===currentSlide?"active":"")+'" onclick="showSlide('+index+')" aria-label="ไปแบนเนอร์ที่ '+(index+1)+'"></button>';
@@ -495,7 +495,7 @@ function showDetail(index){
     imageMarkup+'<span class="product-game" style="position:static;display:inline-block">'+escapeHTML(p.game || "อื่นๆ")+'</span>'+
     '<div class="detail-price">฿'+formatPrice(p.price)+'</div><p class="detail-desc">'+escapeHTML(p.desc || "สอบถามรายละเอียดเพิ่มเติมกับทางร้าน")+'</p>'+
     '<p class="muted" style="font-size:12px">สถานะ: '+escapeHTML(p.status || "พร้อมขาย")+'</p>'+
-    (contact ? '<a class="btn-primary detail-contact" style="display:block;text-align:center" href="'+escapeHTML(contact)+'" target="_blank" rel="noopener noreferrer">ติดต่อสอบถามรายการนี้ ↗</a>' : '<button class="btn-primary detail-contact" onclick="goPage(\\'contact\\');closeDetail()">ดูช่องทางติดต่อร้าน</button>');
+    (contact ? '<a class="btn-primary detail-contact" style="display:block;text-align:center" href="'+escapeHTML(contact)+'" target="_blank" rel="noopener noreferrer">ติดต่อสอบถามรายการนี้ ↗</a>' : '<button class="btn-primary detail-contact" onclick="goPage(\'contact\');closeDetail()">ดูช่องทางติดต่อร้าน</button>');
   document.getElementById("detailModal").classList.add("show");
 }
 function closeDetail(){
