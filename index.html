@@ -434,6 +434,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
         <button class="budget-chip" onclick="showBudget(200)">งบ <strong>200 ฿</strong></button>
         <button class="budget-chip" onclick="showBudget(300)">งบ <strong>300 ฿</strong></button>
         <button class="budget-chip" onclick="showBudget(400)">งบ <strong>400 ฿</strong></button>
+        <button class="budget-chip" onclick="showBudget(500)">งบ <strong>500 ฿</strong></button>
       </div>
     </section>
 
@@ -571,7 +572,9 @@ const PRODUCTS = [
   {id:"pes107v2",name:"PES 107 v2",category:"PES",price:219,image:"assets/pes107-v2.webp",gold:"",status:"พร้อมจำหน่าย",desc:"ไอดี PES พร้อมใช้งาน"},
   {id:"pes111v2",name:"PES 111 v2",category:"PES",price:239,image:"assets/pes111-v2.webp",gold:"",status:"พร้อมจำหน่าย",desc:"ไอดี PES พร้อมใช้งาน"},
   {id:"pes88ssv2",name:"PES 88 SSV2",category:"PES",price:250,image:"assets/pes88-ssv2.webp",gold:"",status:"พร้อมจำหน่าย",desc:"ไอดี PES พร้อมใช้งาน"},
-  {id:"pes89ssv2",name:"PES 89 SSV2",category:"PES",price:220,image:"assets/pes89-ssv2.webp",gold:"",status:"พร้อมจำหน่าย",desc:"ไอดี PES พร้อมใช้งาน"}
+  {id:"pes89ssv2",name:"PES 89 SSV2",category:"PES",price:220,image:"assets/pes89-ssv2.webp",gold:"",status:"พร้อมจำหน่าย",desc:"ไอดี PES พร้อมใช้งาน"},
+  {id:"po250",code:"PO250",name:"PES 76",category:"PES",price:250,image:"assets/po250-pes76.webp",gold:"2,551",freeCoins:"4,840",teamPower:"3,177",shortDesc:"รหัส PO250 · PES พร้อมใช้งาน",status:"พร้อมจำหน่าย",desc:"ไอดี PES พร้อมใช้งาน"},
+  {id:"po251",code:"PO251",name:"PES 90",category:"PES",price:500,image:"assets/po251-pes90.webp",gold:"2,547",freeCoins:"4,790",teamPower:"3,160",shortDesc:"รหัส PO251 · PES พร้อมใช้งาน",status:"พร้อมจำหน่าย",desc:"ไอดี PES พร้อมใช้งาน"}
 ];
 
 let activeCategory = "all";
@@ -764,17 +767,24 @@ function renderProducts(){
 function openDetail(productId){
   const product = PRODUCTS.find(function(item){return item.id === productId;});
   if(!product) return;
-  const goldRow = product.gold ? '<div class="meta-row"><span>ทอง :</span><strong>'+esc(product.gold)+'</strong></div>' : '';
+
+  const detailRows = [
+    '<div class="meta-row"><span>รหัสร้าน :</span><strong>'+esc(product.code || product.id)+'</strong></div>',
+    '<div class="meta-row"><span>ชื่อไอดี :</span><strong>'+esc(product.name || "-")+'</strong></div>',
+    product.gold ? '<div class="meta-row"><span>ทองในไอดี :</span><strong>'+esc(product.gold)+'</strong></div>' : '',
+    product.freeCoins ? '<div class="meta-row"><span>เหรียญฟรี :</span><strong>'+esc(product.freeCoins)+'</strong></div>' : '',
+    product.teamPower ? '<div class="meta-row"><span>พลังทีม :</span><strong>'+esc(product.teamPower)+'</strong></div>' : '',
+    '<div class="status-box">สถานะ:<strong>'+esc(product.status || "พร้อมจำหน่าย")+'</strong></div>'
+  ].filter(Boolean).join("");
+
   const html =
     '<div class="detail-layout">'+
       '<img class="detail-photo" src="'+esc(product.image)+'" alt="'+esc(product.name)+'">'+
-      '<div><div class="meta-row"><span>รหัสไอดี :</span><strong>'+esc(product.name)+'</strong></div>'+
-      goldRow+
-      '<div class="status-box">สถานะ:<strong>'+esc(product.status || "พร้อมจำหน่าย")+'</strong></div></div>'+
+      '<div class="detail-meta">'+detailRows+'</div>'+
     '</div>'+
     '<div class="price-box"><span>ราคาเพียง</span><strong>'+money(product.price)+' ฿</strong></div>'+
     '<div class="description-box"><h3>🎮 รายละเอียดเกมเพลย์ :</h3><p>'+esc(product.desc || "สอบถามรายละเอียดเพิ่มเติมกับทางร้าน")+'</p></div>'+
-    '<button class="buy-btn" type="button" onclick="closeModal(\'detailModal\');openContact()">💬 สอบถามและซื้อไอดีนี้</button>';
+    '<button class="buy-btn" type="button" onclick="closeModal(&quot;detailModal&quot;);openContact()">💬 สอบถามและซื้อไอดีนี้</button>';
   document.getElementById("detailBody").innerHTML = html;
   openModal("detailModal");
 }
